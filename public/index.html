@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Furnova | Sprint 1 - User Management</title>
+<style>
+:root{--green:#23483d;--green2:#315e4f;--cream:#f5f1e8;--ink:#202a25;--muted:#748078;--line:#e5e7df;--gold:#c79b5b;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:var(--cream);color:var(--ink)}
+button,input,select{font:inherit}button{cursor:pointer}
+.topbar{height:76px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,24px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:23px;color:var(--green);letter-spacing:-.7px}.brand-mark{width:35px;height:35px;border-radius:11px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:19px}
+.nav{display:flex;gap:10px;align-items:center}.nav button{border:0;background:transparent;color:#536159;padding:10px 13px;border-radius:9px;font-weight:600}.nav button.active,.nav button:hover{background:#edf2ed;color:var(--green)}
+main{max-width:1180px;margin:0 auto;padding:38px 24px 70px}
+.hero{background:var(--green);color:white;border-radius:24px;min-height:300px;padding:42px 46px;display:grid;grid-template-columns:1.15fr .85fr;gap:20px;overflow:hidden;position:relative}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:2px;color:#d9c39f;font-weight:800}.hero h1{font-family:Georgia,serif;font-size:clamp(38px,5vw,60px);line-height:1.04;margin:14px 0}.hero p{color:#dce6df;max-width:490px;line-height:1.7;margin:0 0 25px}.primary{background:var(--gold);color:#18251f;border:0;border-radius:10px;padding:12px 19px;font-weight:800}.secondary{background:#fff;color:var(--green);border:1px solid var(--line);border-radius:10px;padding:11px 17px;font-weight:700}.hero-art{display:flex;align-items:center;justify-content:center;position:relative;min-height:210px}.sun{position:absolute;width:210px;height:210px;border-radius:50%;background:#d8c39e;opacity:.22;right:20px;top:2px}.chair{position:relative;width:190px;height:165px}.chair .back{position:absolute;left:39px;top:5px;width:112px;height:103px;background:#d6b88b;border-radius:45px 45px 13px 13px;box-shadow:inset -12px -5px #c39e6c}.chair .seat{position:absolute;left:25px;top:94px;width:143px;height:32px;background:#ead8ba;border-radius:12px;transform:skew(-8deg)}.chair .leg{position:absolute;top:120px;width:9px;height:48px;background:#b88954;border-radius:5px}.chair .l1{left:42px}.chair .l2{right:35px}.plant{position:absolute;right:8px;bottom:13px;font-size:70px}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:36px 0 17px}.section-head h2{font-family:Georgia,serif;font-size:29px;margin:0 0 5px}.section-head p{margin:0;color:var(--muted);font-size:14px}
+.role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.role-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:21px;text-align:left;transition:.2s;cursor:pointer}.role-card:hover{transform:translateY(-3px);border-color:#a9b9ad;box-shadow:0 12px 28px #243b2c12}.role-icon{width:46px;height:46px;border-radius:13px;background:#edf2ed;display:grid;place-items:center;font-size:23px;margin-bottom:15px}.role-card h3{margin:0 0 7px;font-size:17px}.role-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}.role-card span{display:inline-block;margin-top:16px;color:var(--green2);font-size:12px;font-weight:800}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:25px;margin-top:25px}.panel h2{font-family:Georgia,serif;margin:0 0 7px;font-size:27px}.sub{color:var(--muted);font-size:14px;margin:0 0 22px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:800;color:#4d5c53}.field input,.field select{width:100%;border:1px solid #dfe4dc;border-radius:9px;padding:12px 13px;background:#fcfdfb;outline:none}.field input:focus,.field select:focus{border-color:var(--green2);box-shadow:0 0 0 3px #315e4f17}.form-actions{display:flex;gap:10px;align-items:center;margin-top:20px;flex-wrap:wrap}.link-btn{border:0;background:transparent;color:var(--green2);font-weight:800;padding:9px}.notice{padding:12px 14px;background:#f1f5f0;border-radius:10px;color:#405a49;font-size:13px;line-height:1.5;margin:15px 0}.status{padding:5px 9px;border-radius:99px;font-size:11px;font-weight:800;background:#fff1d9;color:#8b642a}.hidden{display:none!important}.message{font-size:13px;margin-top:13px;padding:11px 13px;border-radius:9px;display:none}.message.show{display:block}.message.error{background:#fff0ed;color:#a43c2b}.message.success{background:#edf7ef;color:#28613a}.dashboard{display:grid;grid-template-columns:1fr 1fr;gap:14px}.stat{padding:18px;border-radius:13px;background:#f5f7f3}.stat strong{display:block;font-size:25px;color:var(--green)}.stat small{color:var(--muted)}.user-row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:13px 0;gap:12px;font-size:13px}.approve{border:0;background:#e8f2e9;color:#2f6540;border-radius:8px;padding:8px 11px;font-weight:800;font-size:12px}.footer{margin-top:35px;text-align:center;color:#849087;font-size:12px}.pill{font-size:11px;background:#edf2ed;color:var(--green);padding:5px 8px;border-radius:99px;font-weight:800}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:30px 25px}.hero-art{min-height:160px}.role-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.topbar{padding:0 17px}.nav button{padding:8px}.dashboard{grid-template-columns:1fr}main{padding:24px 16px 50px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">F</span> furnova</div>
+  <nav class="nav">
+    <button class="active" id="navHome" onclick="showHome()">Home</button>
+    <button onclick="showLogin()">Login</button>
+    <button class="primary" onclick="showRegister()">Get started</button>
+  </nav>
+</header>
+<main>
+  <section id="homeView">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Furniture, made simpler</div>
+        <h1>Make room for<br>better living.</h1>
+        <p>Discover a simpler way to buy and rent furniture. Join Furnova as a customer, seller, or delivery partner.</p>
+        <button class="primary" onclick="showRegister()">Create an account&nbsp; →</button>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="chair"><div class="back"></div><div class="seat"></div><div class="leg l1"></div><div class="leg l2"></div></div><div class="plant">♧</div></div>
+    </div>
+    <div class="section-head"><div><h2>Join the Furnova community</h2><p>Choose how you want to use the platform.</p></div><span class="pill">SPRINT 1 · USER MANAGEMENT</span></div>
+    <div class="role-grid">
+      <button class="role-card" onclick="showRegister('Customer')"><div class="role-icon">⌂</div><h3>Customer</h3><p>Create an account to explore, rent, and buy furniture.</p><span>Register as customer →</span></button>
+      <button class="role-card" onclick="showRegister('Seller')"><div class="role-icon">▤</div><h3>Seller</h3><p>Apply for a seller account and manage furniture listings.</p><span>Register as seller →</span></button>
+      <button class="role-card" onclick="showRegister('Delivery Agent')"><div class="role-icon">⇢</div><h3>Delivery Agent</h3><p>Apply to handle furniture deliveries and track requests.</p><span>Join as delivery agent →</span></button>
+    </div>
+  </section>
+
+  <section id="registerView" class="panel hidden">
+    <h2>Create your account</h2><p class="sub">Fill in your details to get started with Furnova.</p>
+    <form id="registerForm">
+      <div class="form-grid">
+        <div class="field"><label for="regName">Full name</label><input id="regName" required placeholder="e.g. Nafiur Rahman"></div>
+        <div class="field"><label for="regRole">Account type</label><select id="regRole" required><option>Customer</option><option>Seller</option><option>Delivery Agent</option></select></div>
+        <div class="field"><label for="regEmail">Email address</label><input id="regEmail" type="email" required placeholder="you@example.com"></div>
+        <div class="field"><label for="regPhone">Phone number</label><input id="regPhone" required placeholder="01XXXXXXXXX"></div>
+        <div class="field"><label for="regPassword">Password</label><input id="regPassword" type="password" minlength="6" required placeholder="At least 6 characters"></div>
+        <div class="field"><label for="regConfirm">Confirm password</label><input id="regConfirm" type="password" minlength="6" required placeholder="Re-enter password"></div>
+        <div class="field full hidden" id="businessField"><label for="regBusiness">Business / showroom name</label><input id="regBusiness" placeholder="Your business name"></div>
+      </div>
+      <div class="notice">A 6-digit verification code will be sent to your email address. Seller and Delivery Agent accounts will remain pending until admin approval.</div>
+      <div class="form-actions"><button class="primary" type="submit">Continue to OTP verification</button><button class="link-btn" type="button" onclick="showLogin()">Already have an account? Login</button></div>
+      <div id="registerMsg" class="message"></div>
+    </form>
+  </section>
+
+  <section id="otpView" class="panel hidden">
+    <h2>Verify your account</h2><p class="sub">Enter the 6-digit code sent to your email.</p>
+    <div class="notice" id="otpHint">Check your email for the verification code.</div>
+    <div class="field" style="max-width:360px"><label for="otpInput">6-digit OTP</label><input id="otpInput" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit OTP"></div>
+    <div class="form-actions"><button class="primary" onclick="verifyOtp()">Verify & create account</button><button class="link-btn" onclick="showRegister()">Back</button></div>
+    <div id="otpMsg" class="message"></div>
+  </section>
+
+  <section id="loginView" class="panel hidden">
+    <h2>Welcome back</h2><p class="sub">Log in to your Furnova account.</p>
+    <form id="loginForm">
+      <div class="form-grid">
+        <div class="field full"><label for="loginId">Email or phone number</label><input id="loginId" required placeholder="Enter your email or phone"></div>
+        <div class="field full"><label for="loginPassword">Password</label><input id="loginPassword" type="password" required placeholder="Enter your password"></div>
+      </div>
+      <div class="form-actions"><button class="primary" type="submit">Login</button><button class="link-btn" type="button" onclick="showForgot()">Forgot password?</button><button class="link-btn" type="button" onclick="showRegister()">Create account</button></div>
+      <div id="loginMsg" class="message"></div>
+    </form>
+  </section>
+
+  <section id="forgotView" class="panel hidden">
+    <h2>Reset your password</h2><p class="sub">Enter your registered email address. We will send you a reset code.</p>
+    <div class="field" style="max-width:460px"><label for="forgotId">Email or phone number</label><input id="forgotId" placeholder="Enter your registered email or phone"></div>
+    <div class="form-actions"><button class="primary" onclick="sendReset()">Send reset OTP</button><button class="link-btn" onclick="showLogin()">Back to login</button></div>
+    <div id="forgotMsg" class="message"></div>
+    <div id="resetFields" class="hidden" style="margin-top:18px">
+      <div class="form-grid"><div class="field"><label for="resetOtp">Email OTP</label><input id="resetOtp" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit OTP"></div><div class="field"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="6" placeholder="At least 6 characters"></div></div>
+      <div class="form-actions"><button class="primary" onclick="resetPassword()">Reset password</button></div>
+      <div id="resetMsg" class="message"></div>
+    </div>
+  </section>
+
+  <section id="accountView" class="panel hidden">
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h2 id="welcomeTitle">Your account</h2><p class="sub" id="welcomeSub">Account overview</p></div><button class="secondary" onclick="logout()">Log out</button></div>
+    <div class="dashboard">
+      <div class="stat"><strong id="accountRole">Customer</strong><small>Account type</small></div>
+      <div class="stat"><strong id="accountStatus">Active</strong><small>Account status</small></div>
+    </div>
+    <div id="approvalNotice" class="notice hidden"></div>
+    <div class="section-head"><div><h2 style="font-size:22px">Sprint 1 account details</h2><p>Your account information is stored in the Furnova database.</p></div></div>
+    <div id="accountDetails"></div>
+  </section>
+
+  <section id="adminView" class="panel hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><h2>Admin approval demo</h2><p class="sub">Review seller and delivery agent applications.</p></div><button class="secondary" onclick="showHome()">Home</button></div>
+    <div class="notice">Admin access is configured by the project administrator in the .env file.</div>
+    <div id="pendingList"></div>
+  </section>
+  <div class="footer">Furnova · Sprint 1: User Management · Academic demo prototype</div>
+</main>
+<script>
+
+const $ = id => document.getElementById(id);
+const views = ['homeView','registerView','otpView','loginView','forgotView','accountView','adminView'];
+let pendingEmail = '', currentUser = null, resetEmail = '';
+let authToken = localStorage.getItem('furnovaToken') || '';
+
+function show(id) {
+  views.forEach(v => $(v).classList.toggle('hidden', v !== id));
+  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function showHome(){show('homeView'); $('navHome').classList.add('active');}
+function showRegister(role){show('registerView'); if(role) $('regRole').value=role; toggleBusiness();}
+function showLogin(){show('loginView');}
+function showForgot(){show('forgotView'); $('resetFields').classList.add('hidden');}
+function toggleBusiness(){$('businessField').classList.toggle('hidden',$('regRole').value!=='Seller');}
+$('regRole').addEventListener('change',toggleBusiness);
+function msg(id,text,type='success'){const el=$(id);el.textContent=text;el.className='message show '+type;}
+async function api(path, options={}) {
+  const headers = {'Content-Type':'application/json', ...(options.headers||{})};
+  if(authToken) headers.Authorization = `Bearer ${authToken}`;
+  const res = await fetch(path,{...options,headers});
+  const data = await res.json().catch(()=>({message:'Unexpected server response'}));
+  if(!res.ok) throw new Error(data.message || 'Request failed');
+  return data;
+}
+function setSession(data){
+  authToken=data.token; localStorage.setItem('furnovaToken',authToken);
+  currentUser=data.user;
+}
+$('registerForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const password=$('regPassword').value;
+  if(password!==$('regConfirm').value){msg('registerMsg','Passwords do not match.','error');return;}
+  try {
+    const data=await api('/api/auth/register',{method:'POST',body:JSON.stringify({
+      name:$('regName').value.trim(), role:$('regRole').value,
+      email:$('regEmail').value.trim().toLowerCase(), phone:$('regPhone').value.trim(),
+      password, business:$('regBusiness').value.trim()
+    })});
+    pendingEmail=$('regEmail').value.trim().toLowerCase();
+    $('otpHint').textContent=data.message || 'A verification code has been sent to your email.';
+    $('otpInput').value=''; msg('registerMsg','Verification code sent.','success'); show('otpView');
+  } catch(err){msg('registerMsg',err.message,'error');}
+});
+async function verifyOtp(){
+  try {
+    const data=await api('/api/auth/verify-registration',{method:'POST',body:JSON.stringify({email:pendingEmail,otp:$('otpInput').value.trim()})});
+    setSession(data); $('otpInput').value=''; renderAccount(); show('accountView');
+  } catch(err){msg('otpMsg',err.message,'error');}
+}
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  try {
+    const data=await api('/api/auth/login',{method:'POST',body:JSON.stringify({identifier:$('loginId').value.trim(),password:$('loginPassword').value})});
+    setSession(data);
+    if(data.user.role==='Admin'){await renderAdmin();show('adminView');}
+    else {renderAccount();show('accountView');}
+  } catch(err){msg('loginMsg',err.message,'error');}
+});
+function renderAccount(){
+  if(!currentUser)return;
+  $('welcomeTitle').textContent='Hello, '+currentUser.name;
+  $('welcomeSub').textContent='Here is your Furnova account overview.';
+  $('accountRole').textContent=currentUser.role;
+  $('accountStatus').textContent=currentUser.status;
+  const pending=currentUser.role!=='Customer' && currentUser.status!=='Approved';
+  $('approvalNotice').classList.toggle('hidden',!pending);
+  $('approvalNotice').textContent='Your '+currentUser.role.toLowerCase()+' account is waiting for admin approval. Admin approval is required for role-specific access.';
+  $('accountDetails').innerHTML=
+    '<div class="user-row"><span>Full name</span><b>'+escapeHtml(currentUser.name)+'</b></div>'+
+    '<div class="user-row"><span>Email</span><b>'+escapeHtml(currentUser.email)+'</b></div>'+
+    '<div class="user-row"><span>Phone</span><b>'+escapeHtml(currentUser.phone)+'</b></div>'+
+    (currentUser.business?'<div class="user-row"><span>Business</span><b>'+escapeHtml(currentUser.business)+'</b></div>':'');
+}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function logout(){authToken='';currentUser=null;localStorage.removeItem('furnovaToken');$('loginForm').reset();showHome();}
+async function renderAdmin(){
+  try {
+    const data=await api('/api/admin/users');
+    const list=data.users;
+    $('pendingList').innerHTML=list.length?list.map(u=>
+      '<div class="user-row"><div><b>'+escapeHtml(u.name)+'</b><br><span style="color:#748078">'+escapeHtml(u.role)+' · '+escapeHtml(u.email)+' · '+escapeHtml(u.status)+'</span></div><div>'+
+      (u.status==='Pending Approval'?'<button class="approve" onclick="approveUser('+u.id+')">Approve</button>':'<span class="status">Approved</span>')+
+      '</div></div>').join(''):'<p class="sub">No registrations found yet.</p>';
+  } catch(err){$('pendingList').textContent=err.message;}
+}
+async function approveUser(id){
+  try {await api('/api/admin/users/'+id+'/approve',{method:'PATCH'});await renderAdmin();}
+  catch(err){alert(err.message);}
+}
+async function sendReset(){
+  const email=$('forgotId').value.trim().toLowerCase();
+  try {
+    const data=await api('/api/auth/forgot-password',{method:'POST',body:JSON.stringify({email})});
+    resetEmail=email; $('resetFields').classList.remove('hidden');
+    msg('forgotMsg',data.message || 'If the account exists, a reset code has been sent.');
+  } catch(err){msg('forgotMsg',err.message,'error');}
+}
+async function resetPassword(){
+  const pw=$('newPassword').value;
+  if(pw.length<8){msg('resetMsg','Password must be at least 8 characters.','error');return;}
+  try {
+    await api('/api/auth/reset-password',{method:'POST',body:JSON.stringify({email:resetEmail,otp:$('resetOtp').value.trim(),newPassword:pw})});
+    msg('resetMsg','Password updated. You can now log in.');
+  } catch(err){msg('resetMsg',err.message,'error');}
+}
+showHome();
+
+</script>
+</body>
+</html>

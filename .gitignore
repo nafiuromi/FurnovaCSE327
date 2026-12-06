@@ -1,0 +1,5 @@
+node_modules/
+.env
+furnova.db
+furnova.db-shm
+furnova.db-wal
