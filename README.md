@@ -12,22 +12,18 @@ This project keeps the original furniture-themed HTML interface and adds a real 
 2. Open the extracted folder in VS Code.
 3. Open a terminal in this folder and run:
 
-   ```bash
    npm install
-   ```
 
-4. Copy `.env.example` to a new file named `.env`.
-5. Edit `.env`:
-   - Set a long random `JWT_SECRET` (at least 32 characters).
+4. Copy .env.example to a new file named .env.
+5. Edit .env:
+   - Set a long random JWT_SECRET (at least 32 characters).
    - Configure SMTP email settings.
-   - Change `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
+   - Change ADMIN_EMAIL and ADMIN_PASSWORD.
 6. Start the app:
 
-   ```bash
    npm start
-   ```
 
-7. Open **http://localhost:3000** in your browser.
+7. Open http://localhost:3000 in your browser.
 
 ## How real email OTP works
 - User submits the registration form.
@@ -37,18 +33,18 @@ This project keeps the original furniture-themed HTML interface and adds a real 
 - Password reset uses a separate email OTP.
 
 ### Gmail setup
-For Gmail SMTP, enable 2-Step Verification on the Google account, then create an **App Password** in Google Account security settings. Put that App Password in `EMAIL_PASS`. Do not use your normal Gmail password. Google may not offer App Passwords for every account or account policy.
+For Gmail SMTP, enable 2-Step Verification on the Google account, then create an App Password in Google Account security settings. Put that App Password in EMAIL_PASS. Do not use your normal Gmail password.
 
-Never share `.env`, SMTP passwords, App Passwords, or `JWT_SECRET` publicly or commit them to GitHub.
+Never share .env, SMTP passwords, App Passwords, or JWT_SECRET publicly or commit them to GitHub.
 
 ## Where registration data is stored
-- All verified accounts are stored in the SQLite database file `furnova.db` in the project folder.
-- Log in using the admin credentials from `.env` to see registered users and approve Seller/Delivery Agent accounts.
-- You can also open `furnova.db` with the free **DB Browser for SQLite** application.
-- The database is local to the computer running this server. For a team-wide deployed website, host the server and database on a shared server.
+- All verified accounts are stored in the SQLite database file furnova.db in the project folder.
+- Log in using the admin credentials from .env to see registered users and approve Seller/Delivery Agent accounts.
+- You can also open furnova.db with DB Browser for SQLite.
+- The database is local to the computer running this server.
 
 ## Admin login
-Use the `ADMIN_EMAIL` and `ADMIN_PASSWORD` values from `.env`. The sample values in `.env.example` are placeholders and should be changed.
+Use the ADMIN_EMAIL and ADMIN_PASSWORD values from .env.
 
 ## Included Sprint 1 scope
 - Customer, Seller, and Delivery Agent registration
@@ -64,4 +60,4 @@ Use the `ADMIN_EMAIL` and `ADMIN_PASSWORD` values from `.env`. The sample values
 - The server must be running for the website/API to work.
 - Real OTP email requires valid SMTP configuration and internet access.
 - No actual SMS OTP, payments, furniture listings, or delivery workflow are included; this package is only Sprint 1 user management.
-- Keep `.env` private. The `.env.example` file contains placeholders only.
+- Keep .env private. The .env.example file contains placeholders only.
